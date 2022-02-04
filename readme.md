@@ -3,6 +3,8 @@
 make && ./minishell
   ```
 ### Ressources pratique pour minishell :
+ 0 http://i.paysdu42.fr/?page=minishell.c
+
  1 https://www.geeksforgeeks.org/fork-system-call/
 
  2 https://gist.github.com/iomonad/a66f6e9cfb935dc12c0244c1e48db5c8
@@ -66,6 +68,8 @@ https://github.com/maxime-42/minishell/blob/master/tutorials/tuto_minishell.pdf
 [Lexical Analysis](https://en.wikipedia.org/wiki/Lexical_analysis) 
 
 (voir le projet de @mkayumba : [explication de son projet](https://github.com/maxime-42/minishell/tree/master/tutorials))
+
+#### Tuto venant de maxime42 que j'ai trouvé très utile :
 
 ### Plan :
 #### I - Qu'est ce que Minishell ?
