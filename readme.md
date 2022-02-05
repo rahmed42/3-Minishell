@@ -4,7 +4,7 @@ make test
   ```
   
 #### Avancée Projet :
-- #OK# Display a prompt when waiting for a new command.
+- >OK# Display a prompt when waiting for a new command.
 - Have a working history.
 - Search and launch the right executable (based on the PATH variable or using a relative or an absolute path).
 - Not use more than one global variable. Think about it. You will have to explain its purpose.
@@ -30,13 +30,13 @@ connected to the input of the next command via a pipe.
 - ctrl-\ does nothing.
 
 #### Your shell must implement the following builtins:
-- >En COURS> Joseph# echo with option -n
-- #OK# cd with only a relative or absolute path 
-- #OK# pwd with no options
-- #OK# export with no options
-- #OK# unset with no options
-- #OK# env with no options or arguments
-- #OK# exit with no options 
+- #En COURS Joseph# echo with option -n
+- >OK# cd with only a relative or absolute path 
+- >OK# pwd with no options
+- >OK# export with no options
+- >OK# unset with no options
+- >OK# env with no options or arguments
+- >OK# exit with no options 
  
 #### Bonus part
 Your program has to implement:
