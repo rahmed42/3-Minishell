@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/08/06 15:51:31 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/25 19:36:31 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/02/05 17:18:18 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,5 +85,11 @@ char		*ft_free_ptr(char *ptr);
 void		ft_free_tab(char **tab);
 int			ft_printf(const char *format, ...);
 void		ft_lstprint(t_list *list);
+char		**ft_copy_tab(char **tab);
+int			ft_tab_len(char **tab);
+char		*ft_del_nl(char *str);
+char		*ft_del_at_whitespace(char *str);
+int			ft_is_str_blank(char *str);
+int			ft_iswhitespace(int c);
 
 #endif

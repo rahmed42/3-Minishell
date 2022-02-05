@@ -1,8 +1,24 @@
+# Minishell42
+Group project 
+
 ### Lancement :
   ```
 make && ./minishell
   ```
+
+
+### useful pour comprendre bash :
+
+https://unix.stackexchange.com/questions/159513/what-are-the-shells-control-and-redirection-operators
+
+https://hackernoon.com/u/MIMA
+
+https://en.wikipedia.org/wiki/Lexical_analysis
+
+http://www.linusakesson.net/programming/tty/
+
 ### Ressources pratique pour minishell :
+
  0 http://i.paysdu42.fr/?page=minishell.c
 
  1 https://www.geeksforgeeks.org/fork-system-call/
@@ -36,7 +52,7 @@ make && ./minishell
  15 https://c-for-dummies.com/blog/?p=3246
  
 
-Pour l'Abstract Syntax Tree :
+### Pour l'Abstract Syntax Tree :
 
  1 https://tomassetti.me/guide-parsing-algorithms-terminology/
  

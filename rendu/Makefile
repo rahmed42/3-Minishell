@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/31 17:17:05 by rahmed           ###   ########.fr        #
+#    Updated: 2022/02/05 13:35:54 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,15 +15,13 @@ NAME		=	libminishell.a
 LIBFT_DIR	=	libft
 LIBFT_LIB	=	libft.a
 
-SRCS		=	minishell.c
+SRCS		=	minishell.c \
+				builtins.c \
+				env.c \
+				utils_builtins.c \
 #SRCSB		=
 
 MSRC		= 	minishell.c
-
-#CHECKER 	=	checker_Mac
-
-#ARG		=	0 2 4 6 8 9 7 5 3 1
-#ARG 		=	"1 3    2  "
 
 OBJS		=	${SRCS:.c=.o}
 #OBJSB		=	${SRCSB:.c=.o}
@@ -33,13 +31,11 @@ RM			=	rm -f
 AR			=	ar rcs
 CFLAGS		=	-Wall -Wextra -Werror
 FSFLAGS		=	-fsanitize=address
-#MACOS12		=	MallocNanoZone=0
 
 HEADER		=	-I.
 LDFLAGS		=	-L.
 
 TARGET_SRV	=	minishell
-#TARGET_CLT	=
 
 TXT_RED		=	\033[1;31m
 TXT_GREEN	=	\033[1;32m
@@ -47,7 +43,14 @@ TXT_YELLOW	=	\033[1;33m
 TXT_BLUE	=	\033[1;34m
 TXT_MAGENTA	=	\033[1;35m
 TXT_CYAN	=	\033[1;36m
+BCK_RED		=	\033[0;41m
+BCK_GREEN	=	\033[0;42m
+BCK_YELLOW	=	\033[0;43m
+BCK_BLUE	=	\033[0;44m
+BCK_MAGENTA	=	\033[0;45m
+BCK_CYAN	=	\033[0;46m
 FANCY_RESET	=	\033[0m
+
 
 %.o			:	%.c
 				@echo "${TXT_BLUE}"
@@ -65,7 +68,7 @@ ${NAME}		:	${OBJS}
 				@echo "${FANCY_RESET}"
 
 all			:	${NAME}
-#bonus 		:
+#bonus 		:	${NAMEB}
 
 clean		:
 				@echo "${TXT_YELLOW}"
@@ -97,21 +100,15 @@ test		:
 				make all
 				@echo "${TXT_YELLOW}"
 				@echo "\n~~~~~~~~~~   TEST    ~~~~~~~~~~"
-				@echo "${TXT_RED}"
-#				./${TARGET_SRV}
-				@echo "${TXT_BLUE}"
 				./${TARGET_SRV} ${ARG}
-#BASH TEST :	ARG=`echo {0..500}$'\n' | sort -R | tr "\n" " "` ; ./push_swap $ARG | ${CHECKER} $ARG
 				@echo "${FANCY_RESET}"
-
-#macos12		:	${MACOS12}
 
 exec		:	${NAME}
 				@echo "${TXT_YELLOW}"
 				@echo "\n~~~~~~~~~~ COMPILATION ~~~~~~~~~~"
 				@echo "${TXT_GREEN}"
-#				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
-				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
+				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
+#				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
 				@echo "${FANCY_RESET}"
 
 norm		:
@@ -130,10 +127,12 @@ flush		:	fclean
 				@echo "\n~~~~~~~~~~ Extra-CLEANING  ~~~~~~~~~~"
 				@echo "${TXT_RED}"
 				${RM} ${TARGET_SRV}
-#				${RM} ${TARGET_CLT}
 				${RM} .DS_STORE
 				${RM} *.out
 				${RM} *.a
+				${RM} *.o
+				${RM} ${LIBFT_DIR}/*.a
+				${RM} ${LIBFT_DIR}/*.o
 				${RM} -R *.dSYM
 				@echo "${FANCY_RESET}"
 ###########################################

@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/08/06 15:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2021/12/25 19:36:55 by rahmed           ###   ########.fr        #
+#    Updated: 2022/02/05 17:17:43 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -65,7 +65,10 @@ SRCS	=	ft_atoi.c \
 			ft_get_next_line.c \
 			ft_strchr_nl.c \
 			ft_free_ptr.c \
-			ft_lstprint.c
+			ft_lstprint.c \
+			ft_copy_tab.c \
+			ft_del_str.c \
+			ft_iswhitespace.c
 
 OBJS	=	${SRCS:.c=.o}
 
