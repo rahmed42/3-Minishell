@@ -16,7 +16,7 @@ make test
 -  '<' should redirect input.
 -  '>' should redirect output.
 -  '<<' should be given a delimiter, then read the input until a line containing the delimiter is seen. However, it doesn’t have to update the history!
--  '>> should redirect output in append mode.
+-  '>>' should redirect output in append mode.
 
 - Implement pipes (| character). The output of each command in the pipeline is
 connected to the input of the next command via a pipe.
@@ -30,9 +30,10 @@ connected to the input of the next command via a pipe.
 - ctrl-\ does nothing.
 
 #### Your shell must implement the following builtins:
-- echo with option -n
-- cd with only a relative or absolute path ◦ pwd with no options
-- export with no options
+- #echo with option -n
+- ##cd with only a relative or absolute path 
+- ###pwd with no options
+- ####export with no options
 - unset with no options
 - env with no options or arguments
 - exit with no options 
