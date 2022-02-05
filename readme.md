@@ -4,7 +4,7 @@ make test
   ```
   
 #### Avancée Projet :
-- Display a prompt when waiting for a new command.
+- #OK# Display a prompt when waiting for a new command.
 - Have a working history.
 - Search and launch the right executable (based on the PATH variable or using a relative or an absolute path).
 - Not use more than one global variable. Think about it. You will have to explain its purpose.
@@ -30,14 +30,19 @@ connected to the input of the next command via a pipe.
 - ctrl-\ does nothing.
 
 #### Your shell must implement the following builtins:
-- #echo with option -n
-- ##cd with only a relative or absolute path 
-- ###pwd with no options
-- ####export with no options
-- unset with no options
-- env with no options or arguments
-- exit with no options 
+- echo with option -n
+- #OK# cd with only a relative or absolute path 
+- #OK# pwd with no options
+- #OK# export with no options
+- #OK# unset with no options
+- #OK# env with no options or arguments
+- #OK# exit with no options 
  
+#### Bonus part
+Your program has to implement:
+- && and || with parenthesis for priorities.
+- Wildcards * should work for the current working directory.
+
  
 ### Ressources pratique pour minishell :
  0 http://i.paysdu42.fr/?page=minishell.c
