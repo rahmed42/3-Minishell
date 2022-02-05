@@ -30,7 +30,7 @@ connected to the input of the next command via a pipe.
 - ctrl-\ does nothing.
 
 #### Your shell must implement the following builtins:
-- echo with option -n
+- >En COURS> Joseph# echo with option -n
 - #OK# cd with only a relative or absolute path 
 - #OK# pwd with no options
 - #OK# export with no options
