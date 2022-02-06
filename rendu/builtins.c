@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/02/05 13:21:35 by rahmed            #+#    #+#             */
-/*   Updated: 2022/02/05 21:17:46 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/02/05 22:02:37 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ int	ft_cmd(char **args, char **env)
 		return (-1);
 	else if (ft_strncmp(args[0], "env", 3) == 0) // * OK
 		ft_env(env);
-	else if (ft_strncmp(args[0], "unset", 5) == 0) // * OK
+	else if (ft_strncmp(args[0], "unset", 5) == 0) // ? OK reste a voir si on peut unset plusieurs var d'un coup
 		ft_check_unset(args, env);
-	else if (ft_strncmp(args[0], "export", 6) == 0) // * OK
+	else if (ft_strncmp(args[0], "export", 6) == 0) // ? OK reste a voir les histoires de quotes et Dquotes
 		ft_check_export(args, env);
 	else if (ft_strncmp(args[0], "pwd", 3) == 0) // * OK
 		ft_pwd();
