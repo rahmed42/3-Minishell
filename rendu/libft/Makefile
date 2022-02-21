@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
+#    By: jbettini <jbettini@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/08/06 15:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/02/05 17:17:43 by rahmed           ###   ########.fr        #
+#    Updated: 2022/02/08 01:49:50 by jbettini         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,6 +22,7 @@ SRCS	=	ft_atoi.c \
 			ft_isdigit.c \
 			ft_isprint.c \
 			ft_itoa.c \
+			ft_join_and_free.c \
 			ft_memchr.c \
 			ft_memcmp.c \
 			ft_memcpy.c \
@@ -52,11 +53,14 @@ SRCS	=	ft_atoi.c \
 			ft_lstadd_front.c \
 			ft_lstclear.c \
 			ft_lstdelone.c \
+			ft_lst_find.c \
 			ft_lstiter.c \
+			ft_lstlink.c \
 			ft_lstlast.c \
 			ft_lstmap.c \
 			ft_lstnew.c \
 			ft_lstsize.c \
+			ft_lst_to_dpt.c \
 			ft_printf.c \
 			ft_putchar_nbchr.c \
 			ft_putnbr_hex_nbchr.c \
@@ -68,15 +72,53 @@ SRCS	=	ft_atoi.c \
 			ft_lstprint.c \
 			ft_copy_tab.c \
 			ft_del_str.c \
-			ft_iswhitespace.c
+			ft_iswhitespace.c \
+			ft_atoi_base.c \
+			ft_bytes_len.c \
+			ft_check_base.c \
+			ft_double_strlen.c \
+			ft_free_split.c \
+			ft_is_prime.c \
+			ft_isin.c \
+			ft_itb.c \
+			ft_itoa_base.c \
+			ft_lstdel_content.c \
+			ft_memalloc.c \
+			ft_memccpy.c \
+			ft_memdel.c \
+			ft_print_split.c \
+			ft_putchar.c \
+			ft_putendl.c \
+			ft_putnbr_base.c \
+			ft_putnbr.c \
+			ft_putsize.c \
+			ft_putstr.c \
+			ft_range.c \
+			ft_recursive_factorial.c \
+			ft_recursive_power.c \
+			ft_sqrt.c \
+			ft_strcat.c \
+			ft_strclr.c \
+			ft_strcmp.c \
+			ft_strcpy.c \
+			ft_strdel.c \
+			ft_strequ.c \
+			ft_strncat.c \
+			ft_strncpy.c \
+			ft_strnequ.c \
+			ft_strnew.c \
+			ft_strnstr_out.c \
+			ft_swap_content.c \
+			ft_swap_str.c \
+			ft_swap.c
 
-OBJS	=	${SRCS:.c=.o}
+OBJS		=	${SRCS:.c=.o}
 
-HEADER	=	-I.
-CC		=	gcc
-RM		=	rm -f
-AR		=	ar rcs
-CFLAGS	=	-Wall -Wextra -Werror
+HEADER		=	-I.
+CC			=	gcc
+RM			=	rm -f
+AR			=	ar rcs
+CFLAGS		=	-Wall -Wextra -Werror
 
 TXT_RED		=	\033[1;31m
 TXT_GREEN	=	\033[1;32m

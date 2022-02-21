@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/09/19 19:07:30 by rahmed            #+#    #+#             */
-/*   Updated: 2021/11/18 16:47:56 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/02/09 20:35:29 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,4 +20,15 @@ void	ft_lstdelone(t_list *lst, void (*del)(void *))
 		(*del)(lst->content);
 	free(lst);
 	lst = NULL;
+}
+
+void	ft_lstdel_next(t_list *current)
+{
+	t_list	*tmp;
+
+	if (current == NULL || current->next == NULL)
+		return ;
+	tmp = current->next;
+	current->next = tmp->next;
+	free(tmp);
 }

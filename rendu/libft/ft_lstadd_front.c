@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/09/14 19:21:49 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/24 19:08:23 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/02/09 19:39:55 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,4 +19,16 @@ void	ft_lstadd_front(t_list **lst, t_list *new)
 		return ;
 	new->next = *lst;
 	*lst = new;
+}
+
+/* Delete element at the beginning of lst */
+void	ft_lstdel_front(t_list **head)
+{
+	t_list	*tmp;
+
+	if (!head || !*head)
+		return ;
+	tmp = *head;
+	*head = (*head)->next;
+	free(tmp);
 }

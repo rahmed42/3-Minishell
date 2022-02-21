@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
+#    By: jbettini <jbettini@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/02/05 13:35:54 by rahmed           ###   ########.fr        #
+#    Updated: 2022/02/16 02:48:33 by jbettini         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,14 +14,35 @@ NAME		=	libminishell.a
 
 LIBFT_DIR	=	libft
 LIBFT_LIB	=	libft.a
+SRC_DIR		=	srcs
+INC_DIR		=	includes
 
-SRCS		=	minishell.c \
-				builtins.c \
-				env.c \
-				utils_builtins.c \
+SRCS		=	${SRC_DIR}/main.c \
+				${SRC_DIR}/builtins.c \
+				${SRC_DIR}/echo.c \
+				${SRC_DIR}/env.c \
+				${SRC_DIR}/exec.c \
+				${SRC_DIR}/minishell.c \
+				${SRC_DIR}/redir.c \
+				${SRC_DIR}/utils_builtins.c \
+				${SRC_DIR}/miniparser.c \
+				${SRC_DIR}/connect.c \
+				${SRC_DIR}/pipe.c \
+				${SRC_DIR}/signal.c \
+				${SRC_DIR}/dev.c \
+				${SRC_DIR}/error.c \
+				${SRC_DIR}/expand_ev.c \
+				${SRC_DIR}/free.c \
+				${SRC_DIR}/get_cmds.c \
+				${SRC_DIR}/get_tokens.c \
+				${SRC_DIR}/parse.c \
+				${SRC_DIR}/strs.c \
+				${SRC_DIR}/utils.c	\
+				${SRC_DIR}/ft_strtok.c
+
 #SRCSB		=
 
-MSRC		= 	minishell.c
+MSRC		= 	${SRC_DIR}/main.c
 
 OBJS		=	${SRCS:.c=.o}
 #OBJSB		=	${SRCSB:.c=.o}
@@ -29,11 +50,20 @@ OBJS		=	${SRCS:.c=.o}
 CC			=	gcc
 RM			=	rm -f
 AR			=	ar rcs
-CFLAGS		=	-Wall -Wextra -Werror
+CFLAGS		=	-Wall -Wextra -Werror -g
 FSFLAGS		=	-fsanitize=address
 
-HEADER		=	-I.
-LDFLAGS		=	-L.
+# IF NEEDED at 42 on MacOS10 Install :
+#rm -rf $HOME/.brew && git clone --depth=1 https://github.com/Homebrew/brew $HOME/.brew && echo 'export PATH=$HOME/.brew/bin:$PATH' >> $HOME/.zshrc && source $HOME/.zshrc && brew update
+# brew install readline
+#HEADER	=	-I${INC_DIR} -I/Users/$(USER)/.brew/opt/readline/include
+#LDFLAGS	=	-L${SRC_DIR} -L/Users/$(USER)/.brew/opt/readline/lib
+
+# @HOME on MacOS12 Monterey
+HEADER		=	-I${INC_DIR} -I/usr/local/opt/readline/include
+LDFLAGS		=	-L${SRC_DIR} -L/usr/local/opt/readline/lib
+
+MSHELLFLAG	=	-lreadline
 
 TARGET_SRV	=	minishell
 
@@ -51,20 +81,26 @@ BCK_MAGENTA	=	\033[0;45m
 BCK_CYAN	=	\033[0;46m
 FANCY_RESET	=	\033[0m
 
-
 %.o			:	%.c
 				@echo "${TXT_BLUE}"
+				@echo "\n~~~~~~~ MAKE PROJECT ~~~~~~~~"
 				${CC} -c ${CFLAGS} -o $@ $< ${HEADER}
 				@echo "${FANCY_RESET}"
 
 ${NAME}		:	${OBJS}
 				@echo "${TXT_GREEN}"
+				@echo "\n~~~~~~~~ MAKE LIBFT ~~~~~~~~~"
 				make all -C ${LIBFT_DIR}
 				@echo "${TXT_CYAN}"
+				@echo "\n~~~~~~~~  LINKING ~~~~~~~~~~~"
 				cp ${LIBFT_DIR}/${LIBFT_LIB} ${NAME}
 				@echo "${TXT_YELLOW}"
 				${AR} ${NAME} ${OBJS}
-				make exec
+				@echo "${TXT_YELLOW}"
+				@echo "\n~~~~~~~ COMPILATION ~~~~~~~~~"
+				@echo "${TXT_GREEN}"
+#				${CC} ${CFLAGS} ${LDFLAGS} ${MSHELLFLAG} ${NAME} ${MSRC} -o ${TARGET_SRV}
+				${CC} ${CFLAGS} ${LDFLAGS} ${MSHELLFLAG} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
 				@echo "${FANCY_RESET}"
 
 all			:	${NAME}
@@ -72,7 +108,7 @@ all			:	${NAME}
 
 clean		:
 				@echo "${TXT_YELLOW}"
-				@echo "\n~~~~~~~~~~ CLEAN ~~~~~~~~~~"
+				@echo "\n~~~~~~~~~~ CLEAN ~~~~~~~~~~~~"
 				@echo "${TXT_RED}"
 				${RM} ${OBJS}
 #				${RM} ${OBJSB}
@@ -80,12 +116,9 @@ clean		:
 				make clean -C ${LIBFT_DIR}
 				@echo "$(FANCY_RESET)"
 
-fclean		:
+fclean		:	clean
 				@echo "${TXT_YELLOW}"
 				@echo "\n~~~~~~~~~~ FCLEAN ~~~~~~~~~~"
-				@echo "${TXT_RED}"
-				${RM} ${OBJS}
-#				${RM} ${OBJSB}
 				@echo "${TXT_MAGENTA}"
 				${RM} ${NAME}
 				@echo "${TXT_GREEN}"
@@ -99,38 +132,32 @@ re			:	fclean all
 test		:
 				make all
 				@echo "${TXT_YELLOW}"
-				@echo "\n~~~~~~~~~~   TEST    ~~~~~~~~~~"
+				@echo "\n~~~~~~~~~~   TEST MINISHELL   ~~~~~~~~~~~"
+				@echo "${FANCY_RESET}"
 				./${TARGET_SRV} ${ARG}
-				@echo "${FANCY_RESET}"
-
-exec		:	${NAME}
-				@echo "${TXT_YELLOW}"
-				@echo "\n~~~~~~~~~~ COMPILATION ~~~~~~~~~~"
-				@echo "${TXT_GREEN}"
-				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
-#				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
-				@echo "${FANCY_RESET}"
 
 norm		:
 				@echo "${TXT_YELLOW}"
-				@echo "\n~~~~~~~~~~ CHECK NORM ~~~~~~~~~~"
+				@echo "\n~~~~~~~ CHECK LIB NORM ~~~~~~~~~"
 				@echo "${TXT_GREEN}"
 				norminette ${LIBFT_DIR}/*.c -R CheckForbiddenSourceHeader
 				norminette ${LIBFT_DIR}/*.h -R CheckDefine
+				@echo "${TXT_YELLOW}"
+				@echo "\n~~~~~ CHECK PROJECT NORM ~~~~~~~"
 				@echo "${TXT_CYAN}"
-				norminette *.c -R CheckForbiddenSourceHeader
-				norminette *.h -R CheckDefine
+				norminette ${SRC_DIR}/*.c -R CheckForbiddenSourceHeader
+				norminette ${INC_DIR}/*.h -R CheckDefine
 				@echo "${FANCY_RESET}"
 
 flush		:	fclean
 				@echo "${TXT_YELLOW}"
-				@echo "\n~~~~~~~~~~ Extra-CLEANING  ~~~~~~~~~~"
+				@echo "\n~~~~~~~ Extra-CLEANING  ~~~~~~~~"
 				@echo "${TXT_RED}"
 				${RM} ${TARGET_SRV}
 				${RM} .DS_STORE
 				${RM} *.out
 				${RM} *.a
-				${RM} *.o
+				${RM} ${SRC_DIR}/*.o
 				${RM} ${LIBFT_DIR}/*.a
 				${RM} ${LIBFT_DIR}/*.o
 				${RM} -R *.dSYM

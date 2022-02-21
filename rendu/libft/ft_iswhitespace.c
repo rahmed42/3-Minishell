@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/02/05 15:55:56 by rahmed            #+#    #+#             */
-/*   Updated: 2022/02/05 16:02:22 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/02/10 21:22:04 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@ int	ft_iswhitespace(int c)
 
 int	ft_is_str_blank(char *str)
 {
+	if (str == NULL)
+		return (0);
 	while (*str)
 	{
 		if (!ft_iswhitespace(*str))

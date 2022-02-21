@@ -6,11 +6,11 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/02/05 13:36:03 by rahmed            #+#    #+#             */
-/*   Updated: 2022/02/05 21:05:36 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/02/18 20:09:45 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../includes/minishell.h"
 
 int	get_env_name_len(char *str, int getequal)
 {
@@ -27,7 +27,7 @@ int	get_env_name_len(char *str, int getequal)
 				return (0);
 			}
 			if (str[i + 1] == '\0')
-				return (i);
+				return (++i);
 		}
 		else if ((i >= 2) && (str[0] != '='))
 		{
@@ -39,27 +39,29 @@ int	get_env_name_len(char *str, int getequal)
 	return (0);
 }
 
-int	replace_existing_env(char *args, char **env)
+int	replace_existing_env(char *args, t_list *env)
 {
 	int		len;
-	int		i_env;
+	t_list	*tmp_env;
+	char	*tmp;
 
-	i_env = 0;
+	tmp_env = env;
 	len = get_env_name_len(args, TRUE);
 	if (!len)
-		return (-1);
-	while (env[i_env])
+		return (1);
+	while (tmp_env)
 	{
-		if (ft_strncmp(env[i_env], args, len) == 0)
+		if (ft_strncmp(tmp_env->content, args, len) == 0)
 		{
-			args = ft_del_nl(args);
-			free(env[i_env]);
-			env[i_env] = ft_strdup(args);
-			return (-1);
+			free(tmp_env->content);
+			tmp = ft_strjoin(args, "\n");
+			tmp_env->content = ft_strdup(tmp);
+			free(tmp);
+			return (1);
 		}
-		i_env++;
+		tmp_env = tmp_env->next;
 	}
-	return (i_env);
+	return (0);
 }
 
 char	*ft_get_path(char *args)
@@ -103,32 +105,19 @@ char	*ft_get_special_path(char *args)
 	return (path);
 }
 
-void	freed_chdir(char *path)
+void	my_chdir(t_list **env, char *path)
 {
-	if (chdir(path) == -1)
+	char	*pwd;
+	char	*tmp;
+
+	tmp = getcwd(NULL, 0);
+	pwd = ft_strjoin(tmp, "\n");
+	free(tmp);
+	if (chdir(ft_del_nl(path)) == -1)
 		perror("cd");
+	else
+		ft_write_oldpwd(env, pwd);
+	free(pwd);
 	if (path)
 		free(path);
 }
-
-// char	*get_env_value(char *str, char **env)
-// {
-// 	int		i_env;
-// 	int		len;
-// 	char	*value;
-
-// 	i_env = 0;
-// 	value = NULL;
-// 	len = get_env_name_len(str, TRUE);
-// 	while (env[i_env] && len)
-// 	{
-// 		if (ft_strncmp(env[i_env], str, len) == 0)
-// 		{
-// 			value = ft_strdup(&env[i_env][len]);
-// 			// ft_printf("value : %s\n", value); //!test
-// 			return (value);
-// 		}
-// 		i_env++;
-// 	}
-// 	return (value);
-// }
