@@ -3,12 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_recursive_factorial.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbettini <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/06/13 13:51:32 by jbettini          #+#    #+#             */
-/*   Updated: 2021/06/14 12:11:55 by jbettini         ###   ########.fr       */
+/*   Created: 2022/05/14 14:55:13 by rahmed            #+#    #+#             */
+/*   Updated: 2022/05/14 14:55:48 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "libft.h"
 
 int	ft_recursive_factorial(int nb)
 {
@@ -18,11 +20,3 @@ int	ft_recursive_factorial(int nb)
 		return (0);
 	return (nb * ft_recursive_factorial(nb - 1));
 }
-
-/*int main()
-{
-	int i = 1;
-	i = ft_recursive_factorial(i);
-		printf("%d", i);
-		return 0;
-}*/

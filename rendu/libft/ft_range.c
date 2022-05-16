@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_range.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbettini <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/06/16 21:46:08 by jbettini          #+#    #+#             */
-/*   Updated: 2021/06/19 19:33:12 by jbettini         ###   ########.fr       */
+/*   Created: 2022/05/14 14:55:04 by rahmed            #+#    #+#             */
+/*   Updated: 2022/05/14 14:55:40 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include<stdlib.h>
+#include "libft.h"
 
 int	*ft_range(int min, int max)
 {

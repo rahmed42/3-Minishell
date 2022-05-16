@@ -6,30 +6,33 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/02/05 13:21:35 by rahmed            #+#    #+#             */
-/*   Updated: 2022/02/18 20:11:27 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/05/14 16:50:02 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-int	ft_cmd(char **args, t_list	**env)
+int	ft_cmd(char **args, t_env *env, t_cmd *cmd)
 {
-	if (args[0] == NULL)
+	if (!ft_strequ_hd(*args, "$?") && (!ft_strequ_hd(*args, "echo")) \
+	&& g_exit_status != -1)
+		g_exit_status = 0;
+	if (*args == NULL)
 		return (0);
-	else if (ft_strequ_hd(args[0], "exit"))
+	else if (ft_strequ_hd(*args, "exit"))
 		return (ft_exit_code(args, 1));
-	else if (ft_strequ_hd(args[0], "env"))
-		ft_env(env);
-	else if (ft_strequ_hd(args[0], "unset"))
-		ft_check_unset(args, env);
-	else if (ft_strequ_hd(args[0], "export"))
-		ft_check_export(args, env);
-	else if (ft_strequ_hd(args[0], "pwd"))
+	else if (ft_strequ_hd(*args, "env"))
+		ft_check_env(args, env, cmd);
+	else if (ft_strequ_hd(*args, "unset"))
+		ft_check_unset(args, &env->envp);
+	else if (ft_strequ_hd(*args, "export"))
+		ft_check_export(args, &env->envp);
+	else if (ft_strequ_hd(*args, "pwd"))
 		ft_pwd();
-	else if (ft_strequ_hd(args[0], "cd"))
-		ft_cd(args, env);
-	else if (ft_strequ_hd(args[0], "echo"))
-		ft_echo(args);
+	else if (ft_strequ_hd(*args, "cd"))
+		ft_cd(args, &env->envp);
+	else if ((ft_strequ_hd(*args, "echo")) || (ft_strequ_hd(*args, "$?")))
+		ft_echo(args, env, cmd);
 	else
 		return (1);
 	return (0);
@@ -49,7 +52,12 @@ void	ft_cd(char **args, t_list **env)
 	char	*oldpwd;
 
 	if (args[1] == NULL || ft_is_str_blank(args[1]))
-		my_chdir(env, ft_strdup(getenv("HOME")));
+	{
+		if (ft_my_getenv(env, "HOME") != NULL)
+			my_chdir(env, ft_strdup(ft_my_getenv(env, "HOME")));
+		else
+			ft_putendl_fd("cd: HOME not set", 2);
+	}
 	else if (ft_strequ_hd(args[1], "-"))
 	{
 		oldpwd = ft_my_getenv(env, "OLDPWD=");
@@ -59,41 +67,11 @@ void	ft_cd(char **args, t_list **env)
 			ft_putendl_fd("cd: OLDPWD not set", 2);
 	}
 	else
-		my_chdir(env, ft_get_path(args[1]));
+		my_chdir(env, ft_get_path(args[1], env));
+	ft_pwd_update(env);
 }
 
-void	ft_write_oldpwd(t_list **env, char *pwd)
-{
-	t_list	*tmp_env;
-
-	tmp_env = *env;
-	while (tmp_env)
-	{
-		if (ft_strncmp(tmp_env->content, "OLDPWD=", 7) == 0)
-		{
-			free(tmp_env->content);
-			tmp_env->content = ft_strjoin("OLDPWD=", pwd);
-		}
-		tmp_env = tmp_env->next;
-	}
-}
-
-char	*ft_my_getenv(t_list **env, char *key)
-{
-	t_list	*tmp_env;
-
-	tmp_env = *env;
-	while (tmp_env)
-	{
-		if (ft_strncmp(tmp_env->content, key, ft_strlen(key)) == 0)
-			return (ft_strchr(tmp_env->content, '=') + 1);
-		tmp_env = tmp_env->next;
-	}
-	return (NULL);
-}
-
-
-void	ft_env(t_list **env)
+void	ft_pwd_update(t_list **env)
 {
 	char	*tmp;
 	char	*cwd;
@@ -111,11 +89,15 @@ void	ft_env(t_list **env)
 		{
 			free(tmp_env->content);
 			tmp_env->content = cwd;
-			ft_putlst(*env);
 			return ;
 		}
 		tmp_env = tmp_env->next;
 	}
 	ft_lstadd_back(env, ft_lstnew(cwd));
+}
+
+void	ft_env(t_list **env)
+{
+	ft_pwd_update(env);
 	ft_putlst(*env);
 }

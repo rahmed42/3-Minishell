@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/02/05 15:55:56 by rahmed            #+#    #+#             */
-/*   Updated: 2022/02/10 21:22:04 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/05/08 17:46:37 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,4 +31,16 @@ int	ft_is_str_blank(char *str)
 		str++;
 	}
 	return (1);
+}
+
+void	skip_whitespace(char **line)
+{
+	while (ft_iswhitespace(**line))
+		(*line)++;
+}
+
+void	skip_blank(char **line)
+{
+	while (**line == ' ' || **line == '\t')
+		(*line)++;
 }

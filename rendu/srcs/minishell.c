@@ -3,69 +3,88 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbettini <jbettini@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/02/16 07:58:21 by jbettini         ###   ########.fr       */
+/*   Updated: 2022/05/15 23:32:25 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-t_env	*env_manag(char **env, t_env *to_free, int mod)
+t_env	*env_manager(char **env, t_env *to_free, int finished)
 {
-	t_env	*env_set;
+	static t_env	*env_set;
 
-	if (mod)
+	if (finished)
 	{
 		ft_lstclear(&(to_free->envp), free);
 		ft_free_split(to_free->path);
 		free(to_free);
 		return (0);
 	}
-	env_set = malloc(sizeof(t_env));
 	if (!env_set)
-		return (NULL);
-	env_set->oldstdout = dup(1);
-	env_set->oldstdin = dup(0);
-	env_set->envp = ft_dpt_to_lst(env);
-	env_set->path = ft_split(getenv("PATH"), ':');
-	if (!(env_set->envp) || !(env_set->path))
-		return (NULL);
+	{
+		env_set = ft_calloc(1, sizeof(t_env));
+		if (!env_set)
+			return (NULL);
+		env_set->main_env = env;
+		env_set->envp = ft_dpt_to_lst(env);
+		if (getenv("PATH") != NULL)
+			env_set->path = ft_split(getenv("PATH"), ':');
+		else
+			env_set->path = ft_split("/usr/bin:/bin:/usr/sbin:/sbin", ':');
+		if (!(env_set->envp) || !(env_set->path))
+			return (NULL);
+	}
 	return (env_set);
 }
 
-int	routine(char **local_env, t_env *env_set)
+int	routine(t_env *env_set)
 {
-	// TODO : get choice between char** and t_env
 	int		ret;
 	char	*line;
-	t_list	*cmds;
 
 	ret = 0;
-	line = readline(PROMPT);
+	if (env_set->no_prompt)
+	{
+		line = readline("");
+		env_set->no_prompt = 0;
+	}
+	else
+		line = readline(BLUE"Min"WHITE"ish"RED"ell"YELLOW"@42_Nice$> "RESET);
+	env_set->stdout = dup(STDOUT_FILENO);
+	env_set->stdin = dup(STDIN_FILENO);
+	ft_pwd_update(&env_set->envp);
 	if (handle_eof_ctrl_d(line))
 		ret = -1;
 	else if (!ft_is_str_blank(line) && line)
-	{
-		add_history(line);
-		cmds = parse(line);
-		// ft_lstiter(cmds, &print_cmd);
-		if (cmds)
-		{
-			if (!expand_ev(cmds, local_env))
-				; // smth bad occurred
-			ret = connecting_fct(cmds, env_set); // ! t_env *env to send or char **
-		}
-		ft_lstclear(&cmds, &free_cmd);
-	}
+		ret = ft_minishell(env_set, line);
+	close(env_set->stdout);
+	close(env_set->stdin);
 	free(line);
+	return (ret);
+}
+
+int	ft_minishell(t_env *env_set, char *line)
+{
+	t_list	*cmds;
+	t_list	*tokens;
+	int		ret;
+
+	ret = 0;
+	add_history(line);
+	tokens = tokenize(line, env_set);
+	cmds = forge(tokens);
+	if (cmds)
+		ret = cmds_launcher(cmds, env_set);
+	ft_lstclear(&tokens, free);
+	ft_lstclear(&cmds, free);
 	return (ret);
 }
 
 int	ft_exit_code(char **args, int print_exit)
 {
-	//! tester les valeurs exit merdiques et negatives par rapport au vrai bash
 	int	valid_code;
 
 	if (print_exit)
@@ -73,37 +92,27 @@ int	ft_exit_code(char **args, int print_exit)
 	if (args[1] == NULL)
 		return (-1);
 	valid_code = ft_str_isdigit(args[1]);
-	if (!valid_code) // ! verif si > INT MAX aussi ?
+	if (!valid_code)
 		print_error("exit: numeric argument required");
 	else if (args[2])
 		print_error("exit: too many arguments");
 	else if (valid_code && !args[2])
 	{
 		g_exit_status = ft_atoll(args[1]) % 256;
-		// ft_printf("---------------SORTIE = %d\n", g_exit_status); // ! test
 		return (-1);
 	}
 	return (0);
 }
 
-// int	routine(t_env *env_set)
-// {
-// 	char	*line;
-// 	int		ret;
-// 	t_list	*cmd;
-
-// 	ret = 0;
-// 	line = readline(PROMPT);
-// 	if (handle_eof_ctrl_d(line))
-// 		ret = -1;
-// 	else if (!ft_is_str_blank(line) && line)
-// 	{
-// 		add_history(line);
-// 		cmd = miniparser(line);
-// 		ret = connecting_fct(cmd, env_set);
-// 	}
-// 	free(line);
-// 	// ft_printf("0 routine ret = %d\n", ret); //! test
-// 	return (ret);
-// }
-
+char	**env_maker(char **env)
+{
+	env = ft_calloc(5, sizeof(char *));
+	if (!env)
+		return (NULL);
+	env[0] = ft_strdup("PATH=/usr/bin:/bin:/usr/sbin:/sbin");
+	env[1] = ft_strdup("PWD=/");
+	env[2] = ft_strdup("SHLVL=1");
+	env[3] = ft_strdup("_=/usr/bin/env");
+	env[4] = NULL;
+	return (env);
+}

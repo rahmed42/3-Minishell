@@ -3,23 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putnbr_base.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbettini <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/06/15 17:56:13 by jbettini          #+#    #+#             */
-/*   Updated: 2021/06/22 18:04:00 by jbettini         ###   ########.fr       */
+/*   Created: 2022/05/14 14:54:18 by rahmed            #+#    #+#             */
+/*   Updated: 2022/05/14 15:04:52 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include<unistd.h>
 
-int	ft_strlen(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
-		i++;
-	return (i);
-}
+#include "libft.h"
 
 void	ft_putbase(long nb, char *base)
 {
@@ -72,7 +63,7 @@ void	ft_putnbr_base(int nbr, char *base)
 				write(1, "-", 1);
 				nb *= -1;
 			}
-			if (nb > ft_strlen(base))
+			if (nb > (long)ft_strlen(base))
 				ft_putnbr_base(nb / ft_strlen(base), base);
 			ft_putbase(nb, base);
 		}

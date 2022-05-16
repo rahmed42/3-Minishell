@@ -1,0 +1,274 @@
+utilitaires :
+
+List FD
+lsof -c minishell
+
+List process
+ps -a
+
+******************
+
+// ! TODO LIST
+
+- redir des le depart ?
+Minishell@42_Nice$> << hd cat | ls
+Makefile	libft		minishell	srcs
+includes	libminishell.a	minishell.dSYM	test
+Minishell@42_Nice$> << hd cat | ls
+Makefile	libft		minishell	srcs
+includes	libminishell.a	minishell.dSYM	test
+Minishell@42_Nice$> < in cat
+command not found : Bad address
+Minishell@42_Nice$> < in > out cat
+command not found : Bad address
+Minishell@42_Nice$> > out
+command not found : Bad address
+Minishell@42_Nice$> > out
+command not found : Bad address
+
+- redir gauche ne sort pas d erreur si le file n existe pas si plusieurs redir d affilee
+Minishell@42_Nice$> cat < in >> out
+OK si HD
+
+
+
+** A VERIF + voir si a faire ?
+
+- si on exit le child "cat | ls" via un control C au lieu de enter on as
+un 2e print de prompt (on peut le patcher mais complique de get le exit
+code de tous les pipes sortis car sera ecrase par le dernier)
+
+- export toto puis export doit le lister dans export seul
+
+- Verifier les cas louches sur les exit / voir sur INT MAX Etc
+
+- cas particuliers : actuellement le file est en bout de ligne
+echo test > toto 123
+doit ecrire dans toto = test 123
+
+- Verif les pipes avec redir qui se suivent :
+redir que dans le dernier pipe mais trunc tout de meme apres le premier s il y a lieu
+Minishell@42_Nice$> ls  > test | pwd >> test | pwd >> test
+
+
+
+***********************************************
+PACH FAIT mais peut etre a finaliser :
+
+- bash-3.2$ env -i bash
+bash-3.2$ env
+PWD=/Users/rahmed/Documents/Minishell42_Lwyss_Rahmed/rendu/srcs
+SHLVL=1
+_=/usr/bin/env
+==> MODIF en sorte de pas crash a voir si possible de faire un ENV minimaliste
+
+- export avec rien = list env
+ajouter : "declare -x " devant la liste des env
+=> MODIF FAITE POUR LIST ENV (avec la bonne mise en forme)
+
+
+***********************************************
+FAIT :
+
+- remettre le flag de
+term.c_lflag |= ECHOCTL;
+dans le heredoc et en fin de shell
+
+- FD restent ouverts a chaque tour de routine si on envoie un env ou pwd
+visibles avec lsof -w -c minishell
+
+- Exit status dans un pipe avec |= des exit codes des pipes
+
+- exit status recupere dans les childs
+
+- Verif les pipes avec des stdin qui se suivent :
+une Fonction via execve tel que ls ne s exec pas dans des pipes (OK si en dernier)
+Minishell@42_Nice$> ls  > test | pwd >> test | pwd >> test
+
+** pb de gestion signal CTRLC si dans un fork :
+- cat sans rien bug plus mais fait un double prompt apres le controlC
+
+- builtin dans un pipe fait un proces de plus :
+Minishell@42_Nice$> pwd | ls
+
+bash-3.2$ ps -a
+  PID TTY           TIME CMD
+12082 ttys002    0:00.83 ./minishell
+12139 ttys002    0:00.06 ./minishell
+
+- creer les files intermediaires plus proprement car empeche le >> sur ls >1 > 2 > 3 > 4 ...
+
+- pwd << toto
+Heredoc OK avec cat mais sur un builtin si control C il retourne l exec au lieu de passer sans afficher
+
+- gestion du $? dans le echo avec du texte :
+echo $? test $?
+
+- trop longue ligne = NEW line ecrase le prompt ==> OK si on vire les couleurs
+
+** Patch Quotes
+- mal coupees :
+Minishell$> echo 'test""test'
+test"test
+
+au lieu de
+bash-3.2$ echo 'test""test'
+test""test
+
+- donne 2 tokens des qu'on as simple ou double quotes au lieu de 3 :
+Minishell$> echo "test" > toto ou echo 'test' > toto
+word : echo
+word : test > toto
+
+- prise en compte des caractères situés juste avant le dollar de la variable denvironnement
+
+- check CMD avec arguments dans les redir, ex :
+ls -l -a -R > test
+
+- check man 2 write / man write
+
+- bash-3.2$ echo -nnnnnnnnnn oui
+ouibash-3.2$ echo -nnnnnnnnnn -n -nnnn -n oui
+ouibash-3.2$ echo -nnnnnnnnnn -n -nnnn -n oui -n
+oui -nbash-3.2$
+
+- bash-3.2$ env ls cd ls
+ls: cd: No such file or directory
+ls: ls: No such file or directory
+do execve to cmd if 1 in ft_check_env
+
+- bash-3.2$ env ls
+Desktop		Downloads	MountEFI	Music		Public		venv		vimcake
+Documents	Library		Movies		Pictures	test.txt	vim
+
+- $? voir tous les cas CTRL C et CTRL D et CTRL \
+bash-3.2$ $?
+bash: 130: command not found
+bash-3.2$ $?
+bash: 127: command not found
+bash-3.2$
+bash-3.2$ env ls cdh
+ls: cdh: No such file or directory
+bash-3.2$ $?
+bash: 1: command not found
+
+- CMD execve et normaux avec arguments hors
+
+- pwd  > test | ls >> test
+Pipe reste ouvert a la fin et si on CTRL-C il enboie le out 2 fois
+
+- heredoc :
+ls -l -a << toto
+Minishell@42_Nice$> ls -l -a << toto
+> fgdgnks ddf
+> dfs
+> dsfg
+> toto
+>
+
+bash-3.2$ ls -l -a << toto
+> dlkdfgs
+> afdfahs
+> gjf
+> toto
+total 608
+drwxr-xr-x@  10 rab  staff     320 23 avr 20:34 .
+drwxr-xr-x@  10 rab  staff     320 23 avr 20:34 ..
+-rw-r--r--    1 rab  staff    4845 23 avr 17:45 Makefile
+drwxr-xr-x@   3 rab  staff      96 23 avr 17:11 includes
+drwxr-xr-x@ 201 rab  staff    6432 23 avr 20:15 libft
+-rw-r--r--    1 rab  staff  209168 23 avr 20:15 libminishell.a
+-rwxr-xr-x    1 rab  staff   82768 23 avr 20:15 minishell
+drwxr-xr-x@   3 rab  staff      96 23 avr 20:15 minishell.dSYM
+drwxr-xr-x@  40 rab  staff    1280 23 avr 20:21 srcs
+-rwxr--r--    1 rab  staff      74 23 avr 20:33 test
+
+- A patch
+echo $TEST 1aaaa1111222bbbbb$HOME
+
+- a patch
+Minishell$> echo $HOME$PWDf 123
+/Users/rab123
+il faut un espace
+
+- ls>2>3>4>5>6>7>8>>end
+Doit append sur le end, et creer les fichiers intermediaires
+
+- check les cas de multi redir : ls>2>3>4>5>6>7>8>end cree les files et si dernier as le ls
+
+- BUG sur l env au niveau des tokens, si on change de dossier $PWD fait toujours reference au dossier de l'execution
+Exemple cd /dev puis echo $PWD remonte toujours le dossier de
+Cause : getenv ne doit pas etre utilise sur $PWD ou $OLDPWD mais plutot utiliser ft_my_getenv
+
+- correctifs Parsing quotes
+bash-3.2$ echo '$HOME'-"$HOME"-$HOME-'"$HOME"'-'"$HOME"'
+$HOME-/Users/rab-/Users/rab-"$HOME"-"$HOME"
+
+Minishell$> echo '$HOME'-"$HOME"-$HOME-'"$HOME"'-'"$HOME"'
+PRINT TOKENS LIST
+word : *echo*
+word : *HOME*
+word : *-/Users/rab*
+word : *-/Users/rab-"HOME"*
+word : *-"HOME"*
+HOME -/Users/rab -/Users/rab-"HOME" -"HOME"
+
+
+bash-3.2$ echo '$HOME''$HOME'$HOME
+$HOME$HOME/Users/rab
+renvoie une return line plutot
+
+ '$HOME'"$HOME" a test
+
+
+BUG non a gerer car $ dans ""
+Minishell$> echo "$HOME > test"
+/Users/rab> test
+
+echo "cat lol.c | cat > lol.c"
+doit print et pas redir
+
+bash-3.2$ echo "cat lol.c | cat > lol.c"
+cat lol.c | cat > lol.c
+>> le $ n est pas a gerer dessus
+
+bash-3.2$ echo 'cat lol.c | cat > lol.c'
+cat lol.c | cat > lol.c
++ gestion $
+
+** implémenter la gestion des quotes :
+Patch le return size des tokens a quotes car plusieurs
+enchainees avec espace return size = -1 (donc j ai commente l137/138 parsing2)
+
+** Patch le $HOME avec signe derriere :
+- Minishell$> echo $TEST*123
+*123
+
+- Minishell$> echo $HOME$HOME
+/Users/rahmed/Users/rahmed
+
+- Minishell$> echo $HOME$HOME*123
+/Users/rahmed/Users/rahmed*123
+
+- bash-3.2$ cat | cat | ls dois couper apres 3 enter
+>> corriger pb sur cat | qui ne recupere pas stdin apres la derniere cde
+
+- cotes unclosed non vues si il y en as un 2e
+
+- cat | pwd ou autre builtin dois couper apres enter
+>> ok sur exechild a corriger sur les fonction buitlin
+
+- cat sans rien bug car toujours dans fils si CTRLC sort du child si ctrlD
+
+** Patch redir etcho et env :
+Minishell$> echo $HOME > test
+/Users/rab test
+a patcher doit creer le file test avec le HOME dedans sans le texte test
+
+- redir de l'env :
+env > test
+et env >> test
+=>> execute la commande env puis test et l envoie dans test
+
+- check CTRL D dans heredoc si texte : quitte si on fait 3x a voir peut etre si genant
+

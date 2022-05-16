@@ -3,33 +3,88 @@
 /*                                                        :::      ::::::::   */
 /*   pipe.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbettini <jbettini@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2022/02/08 01:39:22 by jbettini          #+#    #+#             */
-/*   Updated: 2022/02/16 07:45:55 by jbettini         ###   ########.fr       */
+/*   Created: 2022/03/29 23:18:45 by rahmed            #+#    #+#             */
+/*   Updated: 2022/05/14 16:50:49 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-void	ft_pipex(t_cmd *cmd, t_env *env)
+void	ft_pipe(t_cmd *cmd, t_env *env)
 {
-	int	fd[2];
-	int	pid;
-
-	if (pipe(fd) == -1)
+	if (pipe(env->pipe_fd) == -1)
 		return ;
-	pid = fork();
-	if (!pid)
+	env->pid = fork();
+	if (env->pid == EXEC_CHILD)
 	{
-		dup2(fd[1], 1);
-		close(fd[0]);
-		exec_in_main(cmd, env, 0);
+		close(env->pipe_fd[0]);
+		dup2(env->pipe_fd[1], STDOUT_FILENO);
+		close(env->pipe_fd[1]);
+		dup2(env->oldstdin, STDIN_FILENO);
+		exec_in_pipe(cmd, env);
+		exit (0);
 	}
 	else
 	{
-		waitpid(-1, NULL, 0);
-		dup2(fd[0], 0);
-		close(fd[1]);
+		close(env->pipe_fd[1]);
+		if (env->oldstdin)
+			close(env->oldstdin);
+		env->oldstdin = env->pipe_fd[0];
 	}
+}
+
+void	exec_in_pipe(t_cmd *cmd, t_env *env)
+{
+	int	ret;
+
+	ret = redir_list(cmd, cmd->redir_out, env);
+	if (ret)
+		exit(1);
+	if (ft_cmd(cmd->cmd_with_args, env, cmd) > 0)
+		ft_check_exec_pipe(cmd, env);
+}
+
+void	ft_check_exec_pipe(t_cmd *cmd, t_env *env)
+{
+	char	**args;
+
+	args = ft_set_cmdtoexec(cmd);
+	if (ft_strchr(*args, '/'))
+		env->cmd_path = ft_strdup(*args);
+	else
+		env->cmd_path = parse_cmd(env->path, args);
+	if (access(env->cmd_path, F_OK | X_OK) == SUCCESS)
+		g_exit_status = 0;
+	else
+		g_exit_status = 127;
+	if (ft_cmd(args, env, cmd) > 0)
+	{
+		dup2(env->oldstdin, STDIN_FILENO);
+		execve(env->cmd_path, args, env->main_env);
+	}
+	exit(0);
+}
+
+char	*parse_cmd(char **path, char **cmd)
+{
+	char	*cmd_path;
+	char	*tmp;
+	size_t	i;
+
+	tmp = ft_strjoin("/", cmd[0]);
+	i = -1;
+	while (path[++i])
+	{
+		cmd_path = ft_strjoin(path[i], tmp);
+		if (access(cmd_path, F_OK | X_OK) == SUCCESS)
+		{
+			free(tmp);
+			return (cmd_path);
+		}
+		free(cmd_path);
+	}
+	free(tmp);
+	return (NULL);
 }

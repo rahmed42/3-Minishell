@@ -6,13 +6,31 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/02/05 13:23:34 by rahmed            #+#    #+#             */
-/*   Updated: 2022/02/14 22:26:36 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/05/14 15:40:16 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-char	*ft_get_env_path(char *args)
+char	*ft_my_getenv(t_list **env, char *key)
+{
+	t_list	*tmp_env;
+	char	*full_key;
+
+	full_key = ft_strjoin(key, "=");
+	tmp_env = *env;
+	if (ft_isdigit(key[0]) || !ft_env_alnum_underscore(key))
+		return (NULL);
+	while (tmp_env)
+	{
+		if (ft_strncmp(tmp_env->content, full_key, ft_strlen(full_key)) == 0)
+			return (ft_strchr(tmp_env->content, '=') + 1);
+		tmp_env = tmp_env->next;
+	}
+	return (NULL);
+}
+
+char	*ft_get_env_path(char *args, t_list **env)
 {
 	int		i_args;
 	char	*path;
@@ -23,23 +41,11 @@ char	*ft_get_env_path(char *args)
 		i_args++;
 	path = ft_calloc(i_args + 1, sizeof(char));
 	ft_memcpy(path, &args[1], i_args - 1);
-	tmp = ft_strjoin(getenv(path), "/");
+	tmp = ft_strjoin(ft_my_getenv(env, path), "/");
 	free(path);
 	path = ft_strjoin(tmp, ft_del_at_whitespace(&args[i_args + 1]));
 	free(tmp);
 	return (path);
-}
-
-void	ft_check_unset(char **args, t_list **env)
-{
-	int	unset_key;
-
-	unset_key = 1;
-	while (args[unset_key] != NULL)
-	{
-		ft_unset(args[unset_key], env);
-		unset_key++;
-	}
 }
 
 void	ft_unset(char *args, t_list **env)
@@ -67,22 +73,6 @@ void	ft_unset(char *args, t_list **env)
 	}
 }
 
-void	ft_check_export(char **args, t_list **env)
-{
-	int	export_key;
-
-	export_key = 1;
-	while (args[export_key] != NULL)
-	{
-		if (!ft_isdigit(args[export_key][0]) &&
-		ft_env_alnum_underscore(args[export_key]))
-			ft_export(args[export_key], env);
-		else
-			print_error("export: not a valid identifier");
-		export_key++;
-	}
-}
-
 void	ft_export(char *args, t_list **env)
 {
 	int		exist;
@@ -94,16 +84,18 @@ void	ft_export(char *args, t_list **env)
 		ft_lstadd_back(&env_cpy, ft_lstnew(ft_strjoin(args, "\n")));
 }
 
-int	ft_env_alnum_underscore(char *str)
+void	ft_write_oldpwd(t_list **env, char *pwd)
 {
-	int	i;
+	t_list	*tmp_env;
 
-	i = 0;
-	while (str[i] && str[i] != '=')
+	tmp_env = *env;
+	while (tmp_env)
 	{
-		if (!ft_isalnum(str[i]) && (str[i] != '_'))
-			return (0);
-		i++;
+		if (ft_strncmp(tmp_env->content, "OLDPWD=", 7) == 0)
+		{
+			free(tmp_env->content);
+			tmp_env->content = ft_strjoin("OLDPWD=", pwd);
+		}
+		tmp_env = tmp_env->next;
 	}
-	return (1);
 }

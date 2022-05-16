@@ -1,29 +1,35 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_print_split.c                                   :+:      :+:    :+:   */
+/*   ft_quote_checker.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbettini <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/12/25 14:41:51 by jbettini          #+#    #+#             */
-/*   Updated: 2021/12/25 14:41:56 by jbettini         ###   ########.fr       */
+/*   Created: 2022/05/16 00:20:13 by rahmed            #+#    #+#             */
+/*   Updated: 2022/05/16 00:24:02 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_print_split(char **split)
+int	check_closed_quotes(char *line)
 {
 	int	i;
+	int	nb_dquote;
+	int	nb_squote;
 
 	i = 0;
-	while (split[i])
+	nb_dquote = 0;
+	nb_squote = 0;
+	while (line[i])
 	{
-		write(1, "str ", 4);
-		ft_putnbr(i + 1);
-		write(1, " of split\n", 10);
-		ft_putstr(split[i]);
-		write(1, "\n\n", 2);
+		if (line[i] == DQUOTE)
+			nb_dquote++;
+		else if (line[i] == SQUOTE)
+			nb_squote++;
 		i++;
 	}
+	if (nb_dquote % 2 == 0 && nb_squote % 2 == 0)
+		return (1);
+	return (0);
 }

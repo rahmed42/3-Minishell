@@ -1,27 +1,41 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse.c                                            :+:      :+:    :+:   */
+/*   ft_print_tab.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2022/02/13 14:26:44 by ydanset           #+#    #+#             */
-/*   Updated: 2022/02/13 15:10:27 by rahmed           ###   ########.fr       */
+/*   Created: 2022/04/22 00:27:30 by rahmed            #+#    #+#             */
+/*   Updated: 2022/04/22 00:31:46 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minishell.h"
-// #include "cmds.h"
+#include "libft.h"
 
-t_list	*parse(char *line)
+void	ft_print_split(char **split)
 {
-	t_list	*tokens;
-	t_list	*cmds;
+	int	i;
 
-	tokens = get_tokens(line);
-	if (!tokens)
-		return (NULL);
-	cmds = get_cmds(tokens);
-	ft_lstclear(&tokens, &free_token);
-	return (cmds);
+	i = 0;
+	while (split[i])
+	{
+		write(1, "str ", 4);
+		ft_putnbr(i + 1);
+		write(1, " of split\n", 10);
+		ft_putstr(split[i]);
+		write(1, "\n\n", 2);
+		i++;
+	}
+}
+
+void	ft_print_tab(char **tab)
+{
+	int	i;
+
+	i = 0;
+	while (tab[i])
+	{
+		ft_printf("tab[%d] = %s\n", i, tab[i]);
+		i++;
+	}
 }

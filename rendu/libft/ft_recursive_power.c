@@ -3,12 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_recursive_power.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbettini <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/06/13 14:45:19 by jbettini          #+#    #+#             */
-/*   Updated: 2021/06/14 12:17:41 by jbettini         ###   ########.fr       */
+/*   Created: 2022/05/14 14:56:03 by rahmed            #+#    #+#             */
+/*   Updated: 2022/05/14 14:56:06 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "libft.h"
 
 int	ft_recursive_power(int nb, int power)
 {
@@ -18,8 +20,3 @@ int	ft_recursive_power(int nb, int power)
 		return (1);
 	return (nb * ft_recursive_power(nb, power - 1));
 }
-
-/*int main()
-{
-	printf("%d", ft_recursive_power(10, 3));
-}*/

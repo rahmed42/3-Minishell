@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jbettini <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/12/25 14:42:28 by jbettini          #+#    #+#             */
-/*   Updated: 2021/12/25 14:42:36 by jbettini         ###   ########.fr       */
+/*   Created: 2022/05/14 14:51:10 by rahmed            #+#    #+#             */
+/*   Updated: 2022/05/14 14:51:14 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,10 @@ int	ft_isin(char *str, int c)
 	size_t	i;
 
 	i = -1;
+	if (!str)
+		return (0);
 	while (str[++i])
-	{
-		if (c == str[i])
+		if (str[i] == c)
 			return (1);
-	}
 	return (0);
 }

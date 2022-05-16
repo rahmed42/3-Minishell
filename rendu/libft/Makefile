@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: jbettini <jbettini@student.42.fr>          +#+  +:+       +#+         #
+#    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/08/06 15:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/02/08 01:49:50 by jbettini         ###   ########.fr        #
+#    Updated: 2022/05/16 00:22:26 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -86,7 +86,7 @@ SRCS	=	ft_atoi.c \
 			ft_memalloc.c \
 			ft_memccpy.c \
 			ft_memdel.c \
-			ft_print_split.c \
+			ft_print_tab.c \
 			ft_putchar.c \
 			ft_putendl.c \
 			ft_putnbr_base.c \
@@ -110,7 +110,8 @@ SRCS	=	ft_atoi.c \
 			ft_strnstr_out.c \
 			ft_swap_content.c \
 			ft_swap_str.c \
-			ft_swap.c
+			ft_swap.c \
+			ft_quote_checker.c 
 
 OBJS		=	${SRCS:.c=.o}
 
@@ -129,23 +130,24 @@ TXT_CYAN	=	\033[1;36m
 FANCY_RESET	=	\033[0m
 
 %.o:		%.c
-			${CC} -c ${CFLAGS} -o $@ $< ${HEADER}
+			@printf "\033[1;34m [OK]\033[1;33m     *** Compiling : ***\033[1;32m      $<\033[1;31m     to\033[1;36m     $@\033[0m                         \r"
+			@${CC} -c ${CFLAGS} -o $@ $< ${HEADER}
 
 ${NAME}:	${OBJS}
 			@echo "${TXT_YELLOW}"
-			${AR} ${NAME} ${OBJS}
+			@${AR} ${NAME} ${OBJS}
 			@echo "${FANCY_RESET}"
 
 all:		${NAME}
 
 clean:
 			@echo "${TXT_RED}"
-			${RM} ${OBJS}
+			@${RM} ${OBJS}
 			@echo "$(FANCY_RESET)"
 
 fclean:		clean
 			@echo "${TXT_MAGENTA}"
-			${RM} ${NAME}
+			@${RM} ${NAME}
 			@echo "$(FANCY_RESET)"
 
 re:			fclean all

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils_builtins.c                                   :+:      :+:    :+:   */
+/*   builtins_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/02/05 13:36:03 by rahmed            #+#    #+#             */
-/*   Updated: 2022/02/18 20:09:45 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/05/11 21:55:23 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,15 +64,15 @@ int	replace_existing_env(char *args, t_list *env)
 	return (0);
 }
 
-char	*ft_get_path(char *args)
+char	*ft_get_path(char *args, t_list **env)
 {
 	char	*tmp;
 	char	*path;
 
 	if ((args[0] == '~') || (args[0] == '/'))
-		path = ft_get_special_path(args);
+		path = ft_get_special_path(args, env);
 	else if (args[0] == '$')
-		path = ft_get_env_path(args);
+		path = ft_get_env_path(args, env);
 	else
 	{
 		path = getcwd(NULL, 0);
@@ -84,7 +84,7 @@ char	*ft_get_path(char *args)
 	return (path);
 }
 
-char	*ft_get_special_path(char *args)
+char	*ft_get_special_path(char *args, t_list **env)
 {
 	int		i_args;
 	char	*path;
@@ -96,7 +96,10 @@ char	*ft_get_special_path(char *args)
 	{
 		if (args[++i_args] == '/')
 			i_args++;
-		tmp = ft_strjoin(getenv("HOME"), "/");
+		if (ft_my_getenv(env, "HOME") != NULL)
+			tmp = ft_strjoin(ft_my_getenv(env, "HOME"), "/");
+		else
+			tmp = ft_strdup("/Users/");
 		path = ft_strjoin(tmp, ft_del_at_whitespace(&args[i_args]));
 		free(tmp);
 	}
