@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/18 16:39:44 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/05 21:22:34 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/05/19 21:22:20 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 char	*ft_free_ptr(char *ptr)
 {
-	if (ptr)
+	if (ptr != NULL)
 	{
 		free(ptr);
 		ptr = NULL;
@@ -27,14 +27,15 @@ void	ft_free_tab(char **tab)
 	int		i;
 
 	i = 0;
-	if (tab)
+	if (tab != NULL)
 	{
-		while (tab[i])
+		while (tab[i] != NULL)
 		{
 			ft_free_ptr(tab[i]);
 			i++;
 		}
-		free(tab);
+		if (tab != NULL)
+			free(tab);
 		tab = NULL;
 	}
 }
