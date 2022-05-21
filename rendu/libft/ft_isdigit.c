@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/08/04 18:27:13 by rahmed            #+#    #+#             */
-/*   Updated: 2022/02/14 22:02:23 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/05/20 15:13:49 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,14 +22,18 @@ int	ft_isdigit(int c)
 int	ft_str_isdigit(char *str)
 {
 	int	i;
+	int	dot;
 
 	i = 0;
-	while (str[i])
+	dot = 0;
+	if ((str[i] != '-') && (str[i] != '+') && !ft_isdigit(str[i]))
+		return (0);
+	while (str[++i])
 	{
-		if (!ft_isdigit(str[i]))
-			if ((str[0] != '-') && (str[0] != '+'))
-				return (0);
-		i++;
+		if (str[i] == '.')
+			dot++;
+		if ((!ft_isdigit(str[i]) && (str[i] != '.')) || dot > 1)
+			return (0);
 	}
 	return (1);
 }
