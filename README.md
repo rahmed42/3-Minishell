@@ -267,10 +267,10 @@ Exemple : echo bonjour ; ls | sort ; echo hey
 - echo hey est executé
 
 On parcours list où chaque cellule contient cmd_sep (parsé en haut). Si cmd_sep contient un pipe on crée une list chaînée list->pipcell dans la cellule en question. Dans list->pipcell on fait une cellule par commande entre pipes. D'où :
-- [x] : Check dans chaque cmd_sep de chaque cellule de t_sep \*list si y a des pipes
-- [x] : Si y en a split de ‘|’ dans un char **
-- [x] : On rentre ce char\*\* dans une liste chaînée (list->pipcell) à l'intérieur de la cellule où cmd_sep contient des pipes
-- [x] : Ensuite on parcours notre list : Si list->pipcell == NULL, ca veut dire que y a pas de pipe, on peut exécuter direct de qui est dans list->cmd_sep. Par contre si list->pipcell != NULL, y a des pipes donc on va executer chaque list->pipcell->cmd_pipe. Avant de passer à la cellule suivante de list.
+- Check dans chaque cmd_sep de chaque cellule de t_sep \*list si y a des pipes
+- Si y en a split de ‘|’ dans un char **
+- On rentre ce char\*\* dans une liste chaînée (list->pipcell) à l'intérieur de la cellule où cmd_sep contient des pipes
+- Ensuite on parcours notre list : Si list->pipcell == NULL, ca veut dire que y a pas de pipe, on peut exécuter direct de qui est dans list->cmd_sep. Par contre si list->pipcell != NULL, y a des pipes donc on va executer chaque list->pipcell->cmd_pipe. Avant de passer à la cellule suivante de list.
 
 ## 3. Commande et arguments
 Soit la commande est dans nos builtins, soit la commande n'est pas dans nos builtins. Dans ce deuxième cas, il faudra faire un appel système avec execve. => Donc j'ai parsé dans un char\*\* (pour les deux possibilités) direct prêt à être envoyé à execve si besoin.
@@ -283,10 +283,10 @@ Exemple : echo -n bonjour
 - argv[3] : on finit toujours par un NULL
 
 A faire :
-- [x] : Créer le char**
-- [x] : Malloquer le char** à chaque tour car on sait pas à l'avance combien d'arguments
-- [x] : Dès que y a un espace qui n’est pas protégé on passe à l'argument suivant
-- [x] : Attention aux protections
+- Créer le char**
+- Malloquer le char** à chaque tour car on sait pas à l'avance combien d'arguments
+- Dès que y a un espace qui n’est pas protégé on passe à l'argument suivant
+- Attention aux protections
 
 **Attention : la fin d'un argument c'est un espace qui est pas dans des quotes et qui n'est pas précédé par un caractère d'échappement** :
 ## 4. Les protections
@@ -326,15 +326,15 @@ Pour capter stdin stdout stderr, je me dis que à chaque fois que je tappe une c
 |  cat < notes.csv       | Permet de lire des données depuis un fichier et de les envoyer à une commande. Ici équivalent à écrire “cat notes.csv” |
 
 Exemple : cmd>A>B>C>D
-- [x] : Créer tous les fichiers
+- Créer tous les fichiers
 ```
 sstderr = open(copy->redir.out2, O_CREAT | O_RDWR | O_APPEND, 0644);
 sstdin = open(copy->redir.in, O_RDONLY);
 sstdout = open(copy->redir.out1, O_CREAT | O_RDWR | O_APPEND, 0644);
 ```
-- [x] : Enregistrer le fd du dernier fichier D
-- [x] : Ne pas mettre le >A>B>C>D dans char** qu’on envoie à execve
-- [x] : On redirigera le stdout vers le dernier fichier D
+- Enregistrer le fd du dernier fichier D
+- Ne pas mettre le >A>B>C>D dans char** qu’on envoie à execve
+- On redirigera le stdout vers le dernier fichier D
 
 |  Redirection de la sortie ‘>’        | Redirection de l’entrée ‘<’  |
 |----------|-------|

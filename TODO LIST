@@ -196,7 +196,7 @@ Doit append sur le end, et creer les fichiers intermediaires
 
 - check les cas de multi redir : ls>2>3>4>5>6>7>8>end cree les files et si dernier as le ls
 
-- BUG sur l env au niveau des tokens, si on change de dossier $PWD fait toujours reference au dossier de l'execution
+- PB sur l env au niveau des tokens, si on change de dossier $PWD fait toujours reference au dossier de l'execution
 Exemple cd /dev puis echo $PWD remonte toujours le dossier de
 Cause : getenv ne doit pas etre utilise sur $PWD ou $OLDPWD mais plutot utiliser ft_my_getenv
 
@@ -221,7 +221,7 @@ renvoie une return line plutot
  '$HOME'"$HOME" a test
 
 
-BUG non a gerer car $ dans ""
+PB non a gerer car $ dans ""
 Minishell$> echo "$HOME > test"
 /Users/rab> test
 
